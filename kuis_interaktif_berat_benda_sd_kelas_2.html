@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html font-sans lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayo Belajar Pengukuran - Unit 1 Berat Benda</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Font Google Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Fredoka', 'Quicksand', sans-serif;
+      user-select: none;
+    }
+    
+    /* Custom Keyframe Animations */
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .animate-bounce-soft {
+      animation: bounceSoft 2s infinite ease-in-out;
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .animate-shake {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    /* CSS Smooth Seesaw Beam Rotation */
+    .seesaw-beam {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="bg-amber-50 text-slate-800 min-h-screen pb-12 flex flex-col justify-between">
+
+  <!-- ==================== HEADER NAVBAR ==================== -->
+  <header class="bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 text-white shadow-md sticky top-0 z-50 border-b-4 border-amber-500">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div onclick="showTab('menu')" class="flex items-center gap-3 cursor-pointer group">
+        <div class="bg-white text-amber-500 p-2 rounded-2xl shadow-md transform group-hover:rotate-12 transition">
+          <span class="text-2xl">⚖️</span>
+        </div>
+        <div>
+          <h1 className="text-xl sm:text-2xl font-black drop-shadow">Ayo Belajar Pengukuran!</h1>
+          <p class="text-xs sm:text-sm font-bold text-amber-950/80">Unit 1: Ayo Bandingkan & Ukur Berat Benda</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="navMenuBtn" onclick="showTab('menu')" class="hidden bg-white/20 hover:bg-white/30 text-white font-black text-xs sm:text-sm px-3.5 py-2 rounded-2xl transition backdrop-blur-sm border border-white/30 flex items-center gap-1">
+          🏠 Menu Utama
+        </button>
+        <button id="soundToggleBtn" onclick="toggleSound()" class="bg-white/20 hover:bg-white/30 text-white font-black p-2.5 rounded-2xl transition backdrop-blur-sm border border-white/30 text-lg">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTAINER UTAMA ==================== -->
+  <main class="max-w-4xl mx-auto px-4 mt-6 flex-grow w-full">
+
+    <!-- 1. MENU UTAMA -->
+    <section id="menuSection" class="space-y-6 animate-pop">
+      <!-- Hero Box -->
+      <div class="bg-gradient-to-r from-yellow-300 via-amber-300 to-orange-300 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-white relative overflow-hidden">
+        <div class="relative z-10 max-w-xl">
+          <span class="bg-white/90 text-amber-950 font-black text-xs px-3.5 py-1.5 rounded-full inline-block mb-2 shadow-xs">
+            Matematika SD Kelas II (Fase A)
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight mb-2">
+            Halo Teman-Teman! 👋
+          </h2>
+          <p class="text-amber-950 text-sm sm:text-base font-bold mb-4 leading-relaxed">
+            Yuk, kita belajar membandingkan dan menimbang berat benda bersama Wayan, Ayu, dan Made! Pilih mode permainan interaktif di bawah ini:
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-black text-amber-950">
+            <span class="bg-white/80 px-3 py-1 rounded-xl shadow-xs">⚖️ Lebih Berat & Ringan</span>
+            <span class="bg-white/80 px-3 py-1 rounded-xl shadow-xs">🔮 Satuan Tidak Baku</span>
+            <span class="bg-white/80 px-3 py-1 rounded-xl shadow-xs">⭐ Kuis 10 Soal</span>
+          </div>
+        </div>
+        <div class="absolute -right-4 -bottom-4 hidden sm:block text-8xl opacity-90 select-none pointer-events-none">
+          ⚖️🧸
+        </div>
+      </div>
+
+      <!-- Menu Grid Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Card Kuis -->
+        <div onclick="startQuiz()" class="bg-white p-5 rounded-3xl shadow-md hover:shadow-xl border-3 border-amber-200 hover:border-amber-400 transition-all transform hover:-translate-y-1 cursor-pointer flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-amber-400 text-white text-3xl flex items-center justify-center shadow-md flex-shrink-0">
+            ⭐
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase text-amber-600 bg-amber-100 px-2 py-0.5 rounded-md">Kuis Formatif</span>
+            <h3 class="text-lg font-black text-slate-800 mt-0.5">1. Kuis Interaktif (10 Soal)</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Jawab soal-soal bergambar, kumpulkan bintang, dan raih nilai 100!</p>
+          </div>
+        </div>
+
+        <!-- Card Lab Timbangan -->
+        <div onclick="showTab('lab')" class="bg-white p-5 rounded-3xl shadow-md hover:shadow-xl border-3 border-emerald-200 hover:border-emerald-400 transition-all transform hover:-translate-y-1 cursor-pointer flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-400 text-white text-3xl flex items-center justify-center shadow-md flex-shrink-0">
+            ⚖️
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-md">Simulasi Lab</span>
+            <h3 class="text-lg font-black text-slate-800 mt-0.5">2. Lab Timbangan Interaktif</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Timbang boneka dan buku dengan kelereng atau bola tenis secara visual!</p>
+          </div>
+        </div>
+
+        <!-- Card Urutkan Berat -->
+        <div onclick="showTab('sort')" class="bg-white p-5 rounded-3xl shadow-md hover:shadow-xl border-3 border-purple-200 hover:border-purple-400 transition-all transform hover:-translate-y-1 cursor-pointer flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-purple-400 text-white text-3xl flex items-center justify-center shadow-md flex-shrink-0">
+            🧺
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase text-purple-600 bg-purple-100 px-2 py-0.5 rounded-md">Mini Game</span>
+            <h3 class="text-lg font-black text-slate-800 mt-0.5">3. Permainan Urutkan Berat</h3>
+            <p class="text-xs font-bold text-slate-500 mt-1">Susun benda dari yang paling ringan sampai yang paling berat.</p>
+          </div>
+        </div>
+
+        <!-- Card Rangkuman -->
+        <div onclick="showTab('rangkuman')" class="bg-white p-5 rounded-3xl shadow-md hover:shadow-xl border-3 border-sky-200 hover:border-sky-400 transition-all transform hover:-translate-y-1 cursor-pointer flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-sky-400 text-white text-3xl flex items-center justify-center shadow-md flex-shrink-0">
+            💡
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase text-sky-600 bg-sky-100 px-2 py-0.5 rounded-md">Ringkasan Materi</span>
+            <h4 class="text-lg font-black text-slate-800 mt-0.5">4. Rangkuman & Refleksi</h4>
+            <p class="text-xs font-bold text-slate-500 mt-1">Baca poin penting materi Unit 1 & periksa ceklis pemahamanmu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECTION KUIS INTERAKTIF -->
+    <section id="quizSection" class="hidden space-y-5">
+      <!-- Progress Bar & Score -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-slate-200 flex justify-between items-center">
+        <span id="quizProgressText" class="bg-amber-100 text-amber-900 font-black px-3.5 py-1.5 rounded-xl text-xs">
+          Soal 1 dari 10
+        </span>
+        <div class="flex items-center gap-1.5 font-black text-amber-600 text-sm">
+          <span>⭐ Skor:</span>
+          <span id="liveScore" class="text-base text-slate-800">0</span>
+        </div>
+      </div>
+
+      <!-- Question Card Container -->
+      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-200 space-y-6">
+        <h3 id="questionText" class="text-base sm:text-xl font-black text-slate-800 leading-snug">
+          <!-- Text Soal Diisi via JS -->
+        </h3>
+
+        <!-- Interactive SVG Seesaw Display for Quiz -->
+        <div id="quizSeesawContainer" class="bg-amber-50/60 border-2 border-amber-200 rounded-3xl p-4 flex flex-col items-center justify-center min-h-[160px]">
+          <span class="text-[10px] font-black uppercase text-amber-800/60 mb-1">Visual Timbangan:</span>
+          <div class="w-full max-w-md relative flex items-center justify-center py-6">
+            <!-- Stand Pivot -->
+            <div class="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[35px] border-b-amber-800 absolute bottom-0 z-0"></div>
+            <!-- Plank Beam -->
+            <div id="quizBeam" class="seesaw-beam w-full h-3 bg-amber-950 rounded-full flex justify-between items-center px-4 relative z-10 shadow-sm">
+              <div id="quizLeftLabel" class="transform -translate-y-6 bg-white border-2 border-amber-400 px-3 py-1 rounded-2xl shadow-sm text-xs font-black text-slate-800">
+                -
+              </div>
+              <div class="w-4 h-4 bg-amber-400 rounded-full border-2 border-amber-950"></div>
+              <div id="quizRightLabel" class="transform -translate-y-6 bg-white border-2 border-amber-400 px-3 py-1 rounded-2xl shadow-sm text-xs font-black text-slate-800">
+                -
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option Buttons Grid -->
+        <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Tombol Pilihan Diisi via JS -->
+        </div>
+
+        <!-- Feedback & Discussion Box -->
+        <div id="discussionBox" class="hidden bg-emerald-50 border-2 border-emerald-300 p-4 rounded-2xl text-slate-800 text-xs sm:text-sm font-semibold space-y-1 animate-pop">
+          <div class="flex items-center gap-1.5 font-black text-emerald-800 text-sm">
+            <span>💡 Pembahasan:</span>
+          </div>
+          <p id="discussionText" class="text-slate-700 font-bold leading-relaxed">
+            <!-- Pembahasan Diisi via JS -->
+          </p>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex justify-end pt-2">
+          <button id="checkAnswerBtn" onclick="checkQuizAnswer()" disabled class="bg-slate-300 text-white font-black text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-md transition">
+            Periksa Jawaban
+          </button>
+          <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-md transition flex items-center gap-1">
+            <span>Soal Berikutnya</span> ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION HASIL KUIS -->
+    <section id="resultSection" class="hidden animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-300 max-w-xl mx-auto text-center space-y-6">
+        <div id="resultEmoji" class="text-6xl animate-bounce-soft">
+          🏆
+        </div>
+        <div>
+          <h2 id="resultTitle" class="text-2xl sm:text-3xl font-black text-slate-800">
+            Hebat Sekali!
+          </h2>
+          <p id="resultSubtitle" class="text-xs sm:text-sm font-bold text-slate-500 mt-1">
+            Kamu telah menyelesaikan Kuis Unit 1 Berat Benda!
+          </p>
+        </div>
+
+        <!-- Score Badge -->
+        <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 text-white p-6 rounded-3xl shadow-lg border-2 border-white">
+          <span class="text-xs font-black uppercase tracking-wider text-amber-100">Nilai Perolehan Akhir</span>
+          <div class="text-5xl font-black my-1" id="finalScoreDisplay">0</div>
+          <span id="kkmStatusText" class="text-xs font-bold bg-white/30 px-3 py-1 rounded-full inline-block mt-1">
+            Target Kelulusan: 70
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="startQuiz()" class="bg-amber-500 hover:bg-amber-600 text-white font-black px-6 py-3 rounded-2xl shadow-md transition">
+            🔄 Ulangi Kuis
+          </button>
+          <button onclick="showTab('menu')" class="bg-slate-700 hover:bg-slate-800 text-white font-black px-6 py-3 rounded-2xl shadow-md transition">
+            🏠 Menu Utama
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION LAB TIMBANGAN (SIMULASI INTERAKTIF) -->
+    <section id="labSection" class="hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex justify-between items-center">
+        <div>
+          <span class="bg-emerald-100 text-emerald-800 font-extrabold px-3 py-1 rounded-xl text-xs">Simulasi Praktik</span>
+          <h2 class="text-xl font-black text-slate-800 mt-0.5">Lab Timbangan Jungkat-Jungkit ⚖️</h2>
+        </div>
+        <button onclick="resetLab()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-xl text-xs">
+          🔄 Reset
+        </button>
+      </div>
+
+      <!-- Controls Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-200">
+          <label class="text-xs font-black uppercase text-slate-400 block mb-2">1. Pilih Benda di Kiri:</label>
+          <div className="grid grid-cols-2 gap-2" id="labObjectSelect">
+            <!-- Options populated by JS -->
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-200">
+          <label class="text-xs font-black uppercase text-slate-400 block mb-2">2. Pilih Satuan di Kanan:</label>
+          <div class="grid grid-cols-2 gap-2" id="labUnitSelect">
+            <!-- Options populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Interactive Seesaw Graphic -->
+      <div class="bg-gradient-to-b from-sky-100 via-white to-amber-50 rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-slate-200 text-center space-y-6">
+        <p class="text-xs sm:text-sm font-extrabold text-slate-700">
+          Ukur berat <span id="labObjNameText" class="text-amber-600 font-black">-</span> menggunakan <span id="labUnitNameText" class="text-emerald-600 font-black">-</span> sampai timbangan seimbang!
+        </p>
+
+        <!-- Interactive Board -->
+        <div class="relative py-8 flex flex-col items-center justify-center min-h-[200px]">
+          <div class="w-full max-w-xl relative flex items-center justify-center">
+            <!-- Stand Base -->
+            <div class="w-0 h-0 border-l-[25px] border-l-transparent border-r-[25px] border-r-transparent border-b-[45px] border-b-slate-700 absolute bottom-[-20px] z-0"></div>
+            
+            <!-- Seesaw Beam -->
+            <div id="labBeam" class="seesaw-beam w-full h-4 bg-slate-800 rounded-full flex justify-between items-center px-4 relative z-10 shadow-md">
+              <!-- Left Basket -->
+              <div class="transform -translate-y-12 flex flex-col items-center">
+                <div class="bg-white border-2 border-amber-400 p-3 rounded-2xl shadow-md min-w-[90px] text-center">
+                  <span id="labLeftEmoji" class="text-4xl block animate-bounce-soft">🧸</span>
+                  <span id="labLeftTitle" class="text-[11px] font-black text-slate-800">Boneka</span>
+                </div>
+                <div class="w-1 h-6 bg-slate-400"></div>
+              </div>
+
+              <!-- Center Pivot -->
+              <div class="w-5 h-5 bg-amber-400 rounded-full border-2 border-slate-900 z-20"></div>
+
+              <!-- Right Basket -->
+              <div class="transform -translate-y-12 flex flex-col items-center">
+                <div id="labRightBasket" class="bg-white border-2 border-emerald-400 p-3 rounded-2xl shadow-md min-w-[100px] max-w-[160px] min-h-[75px] flex flex-wrap items-center justify-center gap-1">
+                  <!-- Satuan Diisi JS -->
+                </div>
+                <div class="w-1 h-6 bg-slate-400"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Message -->
+          <div className="mt-8">
+            <div id="labStatusBadge" class="inline-block px-4 py-2 rounded-2xl text-xs font-black bg-slate-200 text-slate-700 border border-slate-300">
+              Tambah satuan di sebelah kanan!
+            </div>
+          </div>
+        </div>
+
+        <!-- Add / Remove Buttons -->
+        <div class="flex items-center justify-center gap-6 bg-white p-4 rounded-3xl border border-slate-200 shadow-sm max-w-xs mx-auto">
+          <button onclick="changeLabCount(-1)" class="w-12 h-12 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-2xl flex items-center justify-center transition">
+            -
+          </button>
+          <div class="text-center">
+            <span id="labCountDisplay" class="text-3xl font-black text-slate-800">0</span>
+            <span id="labCountLabel" class="block text-[10px] font-bold text-slate-400">Satuan</span>
+          </div>
+          <button onclick="changeLabCount(1)" class="w-12 h-12 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-2xl flex items-center justify-center shadow-md transition">
+            +
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION GAME URUTKAN BERAT -->
+    <section id="sortSection" class="hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex justify-between items-center">
+        <div>
+          <span class="bg-purple-100 text-purple-800 font-extrabold px-3 py-1 rounded-xl text-xs">Mini Game</span>
+          <h2 class="text-xl font-black text-slate-800 mt-0.5">Urutkan dari Ringan ➡️ Berat 🧺</h2>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-purple-100 space-y-5">
+        <p class="text-xs sm:text-sm font-extrabold text-purple-900 bg-purple-50 p-4 rounded-2xl border border-purple-200">
+          💡 Gunakan tombol panah ⬆️ / ⬇️ untuk menyusun benda dari yang <strong>PALING RINGAN (Atas)</strong> ke <strong>PALING BERAT (Bawah)</strong>!
+        </p>
+
+        <div id="sortItemsContainer" class="space-y-3">
+          <!-- Dynamic Items Rendered by JS -->
+        </div>
+
+        <div id="sortSuccessBanner" class="hidden bg-emerald-100 border-2 border-emerald-400 p-4 rounded-2xl text-center animate-bounce-soft space-y-1">
+          <h4 class="text-base font-black text-emerald-950">🎉 Hore! Urutanmu Benar Sekali!</h4>
+          <p class="text-xs font-extrabold text-emerald-800">Bulu Ayam (Paling Ringan) ➡️ Apel ➡️ Buku ➡️ Semangka (Paling Berat).</p>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button id="checkSortBtn" onclick="checkSortingOrder()" class="bg-purple-500 hover:bg-purple-600 text-white font-black px-6 py-3 rounded-2xl shadow-md transition">
+            Periksa Urutan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION RANGKUMAN & REFLEKSI -->
+    <section id="rangkumanSection" class="hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+        <span class="bg-sky-100 text-sky-800 font-extrabold px-3 py-1 rounded-xl text-xs">Materi Ringkas</span>
+        <h2 class="text-xl font-black text-slate-800 mt-0.5">Rangkuman Unit 1 Berat Benda 💡</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200 space-y-1">
+          <span class="bg-amber-100 text-amber-900 text-xs font-black px-3 py-1 rounded-xl">1. Berat & Ringan</span>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 pt-2 leading-relaxed">
+            • Benda berat sulit diangkat (contoh: meja, batu besar).<br>
+            • Benda ringan mudah diangkat (contoh: kapas, bulu ayam).
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200 space-y-1">
+          <span class="bg-emerald-100 text-emerald-900 text-xs font-black px-3 py-1 rounded-xl">2. Timbangan Jungkat-Jungkit</span>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 pt-2 leading-relaxed">
+            • Sisi yang <strong>TURUN</strong> = Lebih Berat.<br>
+            • Sisi yang <strong>NAIK</strong> = Lebih Ringan.<br>
+            • Sisi <strong>SEJAJAR</strong> = Sama Berat (Seimbang).
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200 space-y-1">
+          <span class="bg-purple-100 text-purple-900 text-xs font-black px-3 py-1 rounded-xl">3. Paling Berat & Ringan</span>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 pt-2 leading-relaxed">
+            • <strong>Paling berat</strong>: Lebih berat dari semua benda lain.<br>
+            • <strong>Paling ringan</strong>: Lebih ringan dari semua benda lain.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200 space-y-1">
+          <span class="bg-sky-100 text-sky-900 text-xs font-black px-3 py-1 rounded-xl">4. Satuan Tidak Baku</span>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 pt-2 leading-relaxed">
+            • Mengukur berat benda dapat menggunakan kelereng atau bola tenis.<br>
+            • Gunakan <strong>satuan yang sama</strong> untuk membandingkan dua benda!
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /* ---------------------------------------------------------
+       1. SOUND SYNTHESIZER (WEB AUDIO API - NO EXTERNAL ASSETS)
+       --------------------------------------------------------- */
+    let soundEnabled = true;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+          osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+          gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(261.63, audioCtx.currentTime); // C4
+          osc.frequency.exponentialRampToValueAtTime(196.00, audioCtx.currentTime + 0.2); // G3
+          gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } else if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.05);
+          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.08);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.1);
+            g.gain.setValueAtTime(0.2, audioCtx.currentTime + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i * 0.1 + 0.2);
+            o.start(audioCtx.currentTime + i * 0.1);
+            o.stop(audioCtx.currentTime + i * 0.1 + 0.2);
+          });
+        }
+      } catch (e) {
+        console.log("Audio error", e);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggleBtn').innerText = soundEnabled ? '🔊' : '🔇';
+    }
+
+    /* ---------------------------------------------------------
+       2. TAB NAVIGATION SYSTEM
+       --------------------------------------------------------- */
+    function showTab(tabId) {
+      playSound('pop');
+      const sections = ['menuSection', 'quizSection', 'resultSection', 'labSection', 'sortSection', 'rangkumanSection'];
+      sections.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      if (tabId === 'menu') document.getElementById('menuSection').classList.remove('hidden');
+      if (tabId === 'quiz') document.getElementById('quizSection').classList.remove('hidden');
+      if (tabId === 'result') document.getElementById('resultSection').classList.remove('hidden');
+      if (tabId === 'lab') {
+        document.getElementById('labSection').classList.remove('hidden');
+        initLab();
+      }
+      if (tabId === 'sort') {
+        document.getElementById('sortSection').classList.remove('hidden');
+        initSortGame();
+      }
+      if (tabId === 'rangkuman') document.getElementById('rangkumanSection').classList.remove('hidden');
+
+      const navBtn = document.getElementById('navMenuBtn');
+      if (tabId === 'menu') navBtn.classList.add('hidden');
+      else navBtn.classList.remove('hidden');
+    }
+
+    /* ---------------------------------------------------------
+       3. KUIS INTERAKTIF 10 SOAL
+       --------------------------------------------------------- */
+    const quizQuestions = [
+      {
+        id: 1,
+        question: "Pada timbangan jungkat-jungkit, sisi kiri turun dan sisi kanan naik. Benda di sisi kiri ....",
+        options: [
+          { id: 'A', text: "lebih ringan" },
+          { id: 'B', text: "lebih berat" },
+          { id: 'C', text: "sama berat" },
+          { id: 'D', text: "lebih panjang" }
+        ],
+        correct: 'B',
+        explanation: "Sisi timbangan yang TURUN (ke bawah) selalu berisi benda yang LEBIH BERAT.",
+        leftItem: "Semangka 🍉", rightItem: "Jeruk 🍊", state: "left-down"
+      },
+      {
+        id: 2,
+        question: "Di antara benda-benda berikut, benda yang paling ringan adalah ....",
+        options: [
+          { id: 'A', text: "Batu besar" },
+          { id: 'B', text: "Buku tebal" },
+          { id: 'C', text: "Bulu ayam" },
+          { id: 'D', text: "Kursi kayu" }
+        ],
+        correct: 'C',
+        explanation: "Bulu ayam sangat ringan jika dibandingkan dengan batu, buku, atau kursi.",
+        leftItem: "Batu 🪨", rightItem: "Bulu Ayam 🪶", state: "left-down"
+      },
+      {
+        id: 3,
+        question: "Pensil lebih ringan dari buku. Buku lebih ringan dari tas. Benda yang paling berat adalah ....",
+        options: [
+          { id: 'A', text: "Pensil" },
+          { id: 'B', text: "Buku" },
+          { id: 'C', text: "Tas" },
+          { id: 'D', text: "Semua sama berat" }
+        ],
+        correct: 'C',
+        explanation: "Tas lebih berat dari buku, dan buku lebih berat dari pensil. Jadi Tas paling berat!",
+        leftItem: "Pensil ✏️", rightItem: "Tas 🎒", state: "right-down"
+      },
+      {
+        id: 4,
+        question: "Sebuah mangga seimbang dengan 7 kelereng. Berat mangga adalah ....",
+        options: [
+          { id: 'A', text: "5 kelereng" },
+          { id: 'B', text: "6 kelereng" },
+          { id: 'C', text: "7 kelereng" },
+          { id: 'D', text: "8 kelereng" }
+        ],
+        correct: 'C',
+        explanation: "Timbangan seimbang artinya berat benda di kedua sisi sama persis (7 kelereng).",
+        leftItem: "Mangga 🥭", rightItem: "7 Kelereng 🔮", state: "balanced"
+      },
+      {
+        id: 5,
+        question: "Berat buku 9 kelereng. Berat penghapus 4 kelereng. Pernyataan yang benar adalah ....",
+        options: [
+          { id: 'A', text: "Buku lebih ringan dari penghapus" },
+          { id: 'B', text: "Buku lebih berat dari penghapus" },
+          { id: 'C', text: "Buku dan penghapus sama berat" },
+          { id: 'D', text: "Penghapus lebih berat dari buku" }
+        ],
+        correct: 'B',
+        explanation: "9 kelereng lebih banyak dari 4 kelereng, jadi Buku LEBIH BERAT daripada penghapus.",
+        leftItem: "Buku (9🔮)", rightItem: "Penghapus (4🔮)", state: "left-down"
+      },
+      {
+        id: 6,
+        question: "Labu lebih berat dari kol. Kol lebih berat dari wortel. Benda yang paling berat adalah ....",
+        options: [
+          { id: 'A', text: "Wortel" },
+          { id: 'B', text: "Kol" },
+          { id: 'C', text: "Labu" },
+          { id: 'D', text: "Semua sama berat" }
+        ],
+        correct: 'C',
+        explanation: "Urutan dari paling berat: Labu > Kol > Wortel. Jadi Labu paling berat!",
+        leftItem: "Labu 🎃", rightItem: "Kol 🥬", state: "left-down"
+      },
+      {
+        id: 7,
+        question: "Boneka seimbang dengan 4 bola tenis. Topi seimbang dengan 2 bola tenis. Benda yang lebih ringan adalah ....",
+        options: [
+          { id: 'A', text: "Boneka" },
+          { id: 'B', text: "Topi" },
+          { id: 'C', text: "Keduanya sama berat" },
+          { id: 'D', text: "Tidak dapat diketahui" }
+        ],
+        correct: 'B',
+        explanation: "Topi hanya membutuhkan 2 bola tenis, sehingga Topi LEBIH RINGAN dari boneka.",
+        leftItem: "Boneka (4🎾)", rightItem: "Topi (2🎾)", state: "left-down"
+      },
+      {
+        id: 8,
+        question: "Sebuah buku seimbang dengan 6 kelereng. Benda yang lebih berat dari buku seimbang dengan ....",
+        options: [
+          { id: 'A', text: "4 kelereng" },
+          { id: 'B', text: "5 kelereng" },
+          { id: 'C', text: "6 kelereng" },
+          { id: 'D', text: "9 kelereng" }
+        ],
+        correct: 'D',
+        explanation: "Benda yang lebih berat memerlukan jumlah kelereng yang LEBIH BANYAK dari 6, yaitu 9 kelereng.",
+        leftItem: "Buku (6🔮)", rightItem: "Benda Berat (9🔮)", state: "right-down"
+      },
+      {
+        id: 9,
+        question: "Topi (3 kelereng), Botol (7 kelereng), Kotak Pensil (5 kelereng). Urutan dari yang paling ringan adalah ....",
+        options: [
+          { id: 'A', text: "Botol, Kotak Pensil, Topi" },
+          { id: 'B', text: "Topi, Kotak Pensil, Botol" },
+          { id: 'C', text: "Kotak Pensil, Topi, Botol" },
+          { id: 'D', text: "Topi, Botol, Kotak Pensil" }
+        ],
+        correct: 'B',
+        explanation: "Urutan kelereng dari sedikit ke banyak: 3 (Topi), 5 (Kotak Pensil), 7 (Botol).",
+        leftItem: "Topi 🧢", rightItem: "Botol 🍾", state: "right-down"
+      },
+      {
+        id: 10,
+        question: "Buku diukur dengan 8 kelereng. Penghapus diukur dengan 4 koin. Agar bisa dibandingkan langsung, kedua benda harus diukur dengan ....",
+        options: [
+          { id: 'A', text: "Satuan yang sama" },
+          { id: 'B', text: "Satuan yang berbeda" },
+          { id: 'C', text: "Tangan kanan saja" },
+          { id: 'D', text: "Mata saja" }
+        ],
+        correct: 'A',
+        explanation: "Ingat! Pembandingan harus memakai SATUAN YANG SAMA agar hasilnya tepat.",
+        leftItem: "Buku (Kelereng)", rightItem: "Penghapus (Koin)", state: "balanced"
+      }
+    ];
+
+    let currentQIndex = 0;
+    let selectedOptionId = null;
+    let quizScore = 0;
+    let isQuestionAnswered = false;
+
+    function startQuiz() {
+      currentQIndex = 0;
+      quizScore = 0;
+      selectedOptionId = null;
+      isQuestionAnswered = false;
+      showTab('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = quizQuestions[currentQIndex];
+      selectedOptionId = null;
+      isQuestionAnswered = false;
+
+      // Update Header Info
+      document.getElementById('quizProgressText').innerText = `Soal ${currentQIndex + 1} dari ${quizQuestions.length}`;
+      document.getElementById('liveScore').innerText = quizScore;
+      document.getElementById('questionText').innerText = q.question;
+
+      // Update Seesaw Graphic
+      document.getElementById('quizLeftLabel').innerText = q.leftItem;
+      document.getElementById('quizRightLabel').innerText = q.rightItem;
+      const beam = document.getElementById('quizBeam');
+      beam.className = "seesaw-beam w-full h-3 bg-amber-950 rounded-full flex justify-between items-center px-4 relative z-10 shadow-sm";
+      if (q.state === 'left-down') beam.classList.add('rotate-6');
+      else if (q.state === 'right-down') beam.classList.add('-rotate-6');
+
+      // Hide Discussion & Action Button Reset
+      document.getElementById('discussionBox').classList.add('hidden');
+      const checkBtn = document.getElementById('checkAnswerBtn');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      checkBtn.classList.remove('hidden');
+      checkBtn.disabled = true;
+      checkBtn.className = "bg-slate-300 text-white font-black text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-md transition";
+      nextBtn.classList.add('hidden');
+
+      // Render Options
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.id = `opt-btn-${opt.id}`;
+        btn.onclick = () => selectQuizOption(opt.id);
+        btn.className = "p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-400 hover:bg-amber-50 text-left text-xs sm:text-sm font-bold transition flex items-center justify-between";
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-xl bg-white border border-slate-300 flex items-center justify-center font-black text-xs text-slate-700">
+              ${opt.id}
+            </span>
+            <span>${opt.text}</span>
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectQuizOption(optId) {
+      if (isQuestionAnswered) return;
+      playSound('pop');
+      selectedOptionId = optId;
+
+      const q = quizQuestions[currentQIndex];
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`opt-btn-${opt.id}`);
+        if (opt.id === optId) {
+          btn.className = "p-4 rounded-2xl border-2 border-amber-500 bg-amber-100 text-amber-950 font-black text-left text-xs sm:text-sm transition flex items-center justify-between shadow-inner";
+        } else {
+          btn.className = "p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-400 hover:bg-amber-50 text-left text-xs sm:text-sm font-bold transition flex items-center justify-between";
+        }
+      });
+
+      const checkBtn = document.getElementById('checkAnswerBtn');
+      checkBtn.disabled = false;
+      checkBtn.className = "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-md transition cursor-pointer";
+    }
+
+    function checkQuizAnswer() {
+      if (!selectedOptionId || isQuestionAnswered) return;
+      isQuestionAnswered = true;
+
+      const q = quizQuestions[currentQIndex];
+      const isCorrect = selectedOptionId === q.correct;
+
+      if (isCorrect) {
+        playSound('correct');
+        quizScore += 10;
+        document.getElementById('liveScore').innerText = quizScore;
+      } else {
+        playSound('wrong');
+      }
+
+      // Update Option Styles for Feedback
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`opt-btn-${opt.id}`);
+        btn.disabled = true;
+        if (opt.id === q.correct) {
+          btn.className = "p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 font-black text-left text-xs sm:text-sm transition flex items-center justify-between";
+          btn.innerHTML += `<span class="text-emerald-600 text-base">✅</span>`;
+        } else if (opt.id === selectedOptionId && !isCorrect) {
+          btn.className = "p-4 rounded-2xl border-2 border-rose-400 bg-rose-100 text-rose-950 font-bold text-left text-xs sm:text-sm transition flex items-center justify-between animate-shake";
+          btn.innerHTML += `<span class="text-rose-600 text-base">❌</span>`;
+        }
+      });
+
+      // Show Discussion Box
+      document.getElementById('discussionText').innerText = q.explanation;
+      document.getElementById('discussionBox').classList.remove('hidden');
+
+      // Toggle Buttons
+      document.getElementById('checkAnswerBtn').classList.add('hidden');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      nextBtn.classList.remove('hidden');
+      if (currentQIndex === quizQuestions.length - 1) {
+        nextBtn.innerHTML = `<span>Lihat Hasil Akhir</span> 🏆`;
+      }
+    }
+
+    function nextQuestion() {
+      playSound('pop');
+      if (currentQIndex < quizQuestions.length - 1) {
+        currentQIndex++;
+        renderQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      showTab('result');
+      document.getElementById('finalScoreDisplay').innerText = quizScore;
+      const isPassed = quizScore >= 70;
+
+      const emoji = document.getElementById('resultEmoji');
+      const title = document.getElementById('resultTitle');
+      const subtitle = document.getElementById('resultSubtitle');
+      const kkm = document.getElementById('kkmStatusText');
+
+      if (isPassed) {
+        playSound('win');
+        if (window.confetti) window.confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        emoji.innerText = "🏆🌟";
+        title.innerText = "Selamat! Kamu Lulus Kuis!";
+        subtitle.innerText = "Kamu sudah sangat mahir membandingkan dan mengukur berat benda!";
+        kkm.className = "text-xs font-bold bg-emerald-500/80 text-white px-3 py-1 rounded-full inline-block mt-1";
+        kkm.innerText = "TUNTAS (Nilai ≥ 70)";
+      } else {
+        playSound('wrong');
+        emoji.innerText = "💪📚";
+        title.innerText = "Yuk, Belajar Lagi!";
+        subtitle.innerText = "Jangan berkecil hati, ulangi materi dan latihan di Lab Timbangan!";
+        kkm.className = "text-xs font-bold bg-rose-500/80 text-white px-3 py-1 rounded-full inline-block mt-1";
+        kkm.innerText = "BELUM TUNTAS (Nilai < 70)";
+      }
+    }
+
+    /* ---------------------------------------------------------
+       4. LAB TIMBANGAN SIMULASI
+       --------------------------------------------------------- */
+    const labObjects = [
+      { id: 'doll', name: 'Boneka 🧸', marbleNeeded: 4, tennisNeeded: 2 },
+      { id: 'book', name: 'Buku 📘', marbleNeeded: 8, tennisNeeded: 4 },
+      { id: 'box', name: 'Kotak Pensil ✏️', marbleNeeded: 6, tennisNeeded: 3 }
+    ];
+
+    const labUnits = [
+      { id: 'marble', name: 'Kelereng 🔮', emoji: '🔮' },
+      { id: 'tennis', name: 'Bola Tenis 🎾', emoji: '🎾' }
+    ];
+
+    let currentLabObj = labObjects[0];
+    let currentLabUnit = labUnits[0];
+    let currentLabCount = 0;
+
+    function initLab() {
+      // Render Object Buttons
+      const objContainer = document.getElementById('labObjectSelect');
+      objContainer.innerHTML = '';
+      labObjects.forEach(obj => {
+        const btn = document.createElement('button');
+        btn.onclick = () => { selectLabObj(obj); };
+        btn.id = `lab-obj-${obj.id}`;
+        btn.className = `p-2 rounded-2xl font-bold text-xs border-2 transition ${obj.id === currentLabObj.id ? 'bg-amber-100 border-amber-500 text-amber-950 font-black' : 'bg-slate-50 border-slate-200 text-slate-700'}`;
+        btn.innerText = obj.name;
+        objContainer.appendChild(btn);
+      });
+
+      // Render Unit Buttons
+      const unitContainer = document.getElementById('labUnitSelect');
+      unitContainer.innerHTML = '';
+      labUnits.forEach(u => {
+        const btn = document.createElement('button');
+        btn.onclick = () => { selectLabUnit(u); };
+        btn.id = `lab-unit-${u.id}`;
+        btn.className = `p-2 rounded-2xl font-bold text-xs border-2 transition ${u.id === currentLabUnit.id ? 'bg-emerald-100 border-emerald-500 text-emerald-950 font-black' : 'bg-slate-50 border-slate-200 text-slate-700'}`;
+        btn.innerText = u.name;
+        unitContainer.appendChild(btn);
+      });
+
+      updateLabDisplay();
+    }
+
+    function selectLabObj(obj) {
+      playSound('pop');
+      currentLabObj = obj;
+      currentLabCount = 0;
+      initLab();
+    }
+
+    function selectLabUnit(unit) {
+      playSound('pop');
+      currentLabUnit = unit;
+      currentLabCount = 0;
+      initLab();
+    }
+
+    function changeLabCount(delta) {
+      if (delta < 0 && currentLabCount <= 0) return;
+      playSound('pop');
+      currentLabCount += delta;
+      updateLabDisplay();
+    }
+
+    function resetLab() {
+      playSound('pop');
+      currentLabCount = 0;
+      updateLabDisplay();
+    }
+
+    function updateLabDisplay() {
+      document.getElementById('labObjNameText').innerText = currentLabObj.name;
+      document.getElementById('labUnitNameText').innerText = currentLabUnit.name;
+      document.getElementById('labLeftEmoji').innerText = currentLabObj.name.split(' ').pop();
+      document.getElementById('labLeftTitle').innerText = currentLabObj.name.split(' ')[0];
+      document.getElementById('labCountDisplay').innerText = currentLabCount;
+      document.getElementById('labCountLabel').innerText = currentLabUnit.name.split(' ')[0];
+
+      // Render Unit Items in Basket
+      const basket = document.getElementById('labRightBasket');
+      basket.innerHTML = '';
+      if (currentLabCount === 0) {
+        basket.innerHTML = `<span class="text-xs font-bold text-slate-300">Kosong</span>`;
+      } else {
+        for (let i = 0; i < currentLabCount; i++) {
+          const span = document.createElement('span');
+          span.className = "text-xl animate-pop";
+          span.innerText = currentLabUnit.emoji;
+          basket.appendChild(span);
+        }
+      }
+
+      // Calculate Rotation Angle
+      const targetNeeded = currentLabUnit.id === 'marble' ? currentLabObj.marbleNeeded : currentLabObj.tennisNeeded;
+      const beam = document.getElementById('labBeam');
+      const badge = document.getElementById('labStatusBadge');
+
+      beam.className = "seesaw-beam w-full h-4 bg-slate-800 rounded-full flex justify-between items-center px-4 relative z-10 shadow-md";
+
+      if (currentLabCount === targetNeeded) {
+        // Balanced
+        beam.classList.add('rotate-0');
+        badge.className = "inline-block px-4 py-2 rounded-2xl text-xs font-black bg-emerald-100 text-emerald-950 border-2 border-emerald-400 animate-bounce-soft";
+        badge.innerText = `🎉 SEIMBANG! Berat 1 ${currentLabObj.name.split(' ')[0]} = ${currentLabCount} ${currentLabUnit.name}`;
+        playSound('correct');
+        if (window.confetti) window.confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } });
+      } else if (currentLabCount < targetNeeded) {
+        // Left Heavier
+        beam.classList.add('rotate-6');
+        badge.className = "inline-block px-4 py-2 rounded-2xl text-xs font-black bg-amber-100 text-amber-900 border border-amber-300";
+        badge.innerText = `⚠️ Sisi Kiri LEBIH BERAT! Tambah ${targetNeeded - currentLabCount} ${currentLabUnit.name.split(' ')[0]} lagi.`;
+      } else {
+        // Right Heavier
+        beam.classList.add('-rotate-6');
+        badge.className = "inline-block px-4 py-2 rounded-2xl text-xs font-black bg-rose-100 text-rose-900 border border-rose-300";
+        badge.innerText = `⚠️ Sisi Kanan LEBIH BERAT! Kurangi tombol (-)`;
+      }
+    }
+
+    /* ---------------------------------------------------------
+       5. GAME URUTKAN BERAT BENDA
+       --------------------------------------------------------- */
+    const initialSortItems = [
+      { id: '1', name: 'Bulu Ayam 🪶', weight: 1 },
+      { id: '2', name: 'Apel Merah 🍎', weight: 3 },
+      { id: '3', name: 'Buku Tebal 📘', weight: 6 },
+      { id: '4', name: 'Semangka Besar 🍉', weight: 10 }
+    ];
+
+    let currentSortItems = [];
+
+    function initSortGame() {
+      // Acak urutan awal
+      currentSortItems = [initialSortItems[2], initialSortItems[0], initialSortItems[3], initialSortItems[1]];
+      document.getElementById('sortSuccessBanner').classList.add('hidden');
+      document.getElementById('checkSortBtn').classList.remove('hidden');
+      renderSortList();
+    }
+
+    function renderSortList() {
+      const container = document.getElementById('sortItemsContainer');
+      container.innerHTML = '';
+
+      currentSortItems.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = "p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center justify-between transition";
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-purple-200 text-purple-900 font-black flex items-center justify-center text-xs">
+              ${index + 1}
+            </span>
+            <div>
+              <h4 class="text-sm sm:text-base font-black text-slate-800">${item.name}</h4>
+              <span class="text-[10px] font-bold text-slate-400">
+                ${index === 0 ? 'Urutan Atas (Paling Ringan)' : index === currentSortItems.length - 1 ? 'Urutan Bawah (Paling Berat)' : 'Benda Sedang'}
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="moveSortItem(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 disabled:opacity-30 hover:bg-purple-100 font-black">
+              ⬆️
+            </button>
+            <button onclick="moveSortItem(${index}, 1)" ${index === currentSortItems.length - 1 ? 'disabled' : ''} class="p-2 rounded-xl bg-white border border-slate-300 text-slate-700 disabled:opacity-30 hover:bg-purple-100 font-black">
+              ⬇️
+            </button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveSortItem(index, direction) {
+      playSound('pop');
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= currentSortItems.length) return;
+
+      const temp = currentSortItems[index];
+      currentSortItems[index] = currentSortItems[targetIndex];
+      currentSortItems[targetIndex] = temp;
+
+      document.getElementById('sortSuccessBanner').classList.add('hidden');
+      renderSortList();
+    }
+
+    function checkSortingOrder() {
+      let isCorrect = true;
+      for (let i = 0; i < currentSortItems.length - 1; i++) {
+        if (currentSortItems[i].weight > currentSortItems[i + 1].weight) {
+          isCorrect = false;
+          break;
+        }
+      }
+
+      if (isCorrect) {
+        playSound('win');
+        document.getElementById('sortSuccessBanner').classList.remove('hidden');
+        if (window.confetti) window.confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+      } else {
+        playSound('wrong');
+        alert("Urutan belum tepat! Coba periksa kembali mana benda yang lebih ringan ya! 💡");
+      }
+    }
+  </script>
+</body>
+</html>
